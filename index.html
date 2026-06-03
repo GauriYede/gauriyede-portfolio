@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauri Yede — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.07);
+    --accent: #7c6ff7;
+    --accent2: #4ecdc4;
+    --accent3: #f7c948;
+    --text: #f0f0f8;
+    --muted: #8888aa;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(124,111,247,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 20% 80%, rgba(78,205,196,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 70% 70% at 30% 50%, black 0%, transparent 70%);
+  }
+
+  .hero-left { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,111,247,0.12); border: 1px solid rgba(124,111,247,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.75rem; font-weight: 500; color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-role::before { content: '> '; color: var(--muted); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 460px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+  .stat-num { font-family: var(--serif); font-size: 2rem; color: var(--text); display: block; line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.4s ease both; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: white;
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: all 0.2s; border: none; cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: #9b91ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,111,247,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.9rem; text-decoration: none;
+    transition: all 0.2s; background: transparent;
+    letter-spacing: 0.02em;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO RIGHT — visual */
+  .hero-right {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 1;
+    animation: fadeIn 1s 0.5s ease both;
+  }
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  }
+  .profile-img-wrap {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    overflow: hidden;
+    margin: 0 auto 1.25rem;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 2.5rem; color: var(--accent);
+  }
+  .card-name { font-family: var(--serif); font-size: 1.3rem; text-align: center; margin-bottom: 4px; }
+  .card-title { font-size: 0.8rem; text-align: center; color: var(--accent2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .card-skills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .skill-pill {
+    font-family: var(--mono); font-size: 0.7rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 100px; padding: 4px 12px; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-pill.hot { border-color: rgba(124,111,247,0.4); color: var(--accent); background: rgba(124,111,247,0.08); }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-label::before { content: '// '; color: var(--muted); }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 3rem; line-height: 1.15; }
+  .section-title span { color: var(--accent); font-style: italic; }
+
+  /* ABOUT / SKILLS */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem; }
+  .highlight { color: var(--accent2); font-weight: 500; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .skill-bar-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
+  .skill-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+  .skill-name { font-size: 0.85rem; font-weight: 500; }
+  .skill-pct { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+  .skill-track { height: 4px; background: var(--surface2); border-radius: 100px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.2s cubic-bezier(0.4,0,0.2,1); width: 0; }
+
+  /* EXPERIENCE */
+  .exp-grid { display: grid; gap: 1.5rem; }
+  .exp-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .exp-card:hover { border-color: rgba(124,111,247,0.3); transform: translateX(4px); }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-company { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 4px; }
+  .exp-role { font-size: 0.85rem; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .exp-points { list-style: none; }
+  .exp-points li { color: var(--muted); font-size: 0.92rem; padding: 4px 0; padding-left: 1.25rem; position: relative; }
+  .exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+  .exp-date {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+    white-space: nowrap; padding-top: 4px;
+    text-align: right;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(124,111,247,0.08) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(124,111,247,0.3); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+  .project-card:hover::after { opacity: 1; }
+  .project-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .project-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .project-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.7; margin-bottom: 1.25rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag { font-family: var(--mono); font-size: 0.7rem; padding: 3px 10px; border-radius: 100px; background: rgba(124,111,247,0.1); border: 1px solid rgba(124,111,247,0.2); color: var(--accent); }
+  .project-tag.teal { background: rgba(78,205,196,0.1); border-color: rgba(78,205,196,0.2); color: var(--accent2); }
+  .project-tag.amber { background: rgba(247,201,72,0.1); border-color: rgba(247,201,72,0.2); color: var(--accent3); }
+
+  /* TOOLS */
+  .tools-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .tools-marquee-wrap { overflow: hidden; margin-bottom: 2rem; }
+  .tools-row { display: flex; gap: 1.5rem; animation: marquee 18s linear infinite; width: max-content; }
+  .tools-row2 { animation-direction: reverse; animation-duration: 22s; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .tool-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 100px; padding: 8px 20px;
+    font-size: 0.875rem; white-space: nowrap; color: var(--muted);
+    font-weight: 500;
+  }
+  .tool-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .tool-dot.teal { background: var(--accent2); }
+  .tool-dot.amber { background: var(--accent3); }
+
+  /* CONTACT */
+  .contact-inner {
+    max-width: 640px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner .section-title { margin-bottom: 1rem; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; font-size: 1.05rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0.75rem 1.5rem; border-radius: 10px;
+    border: 1px solid var(--border); color: var(--muted);
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.2s;
+    background: var(--surface);
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,111,247,0.06); }
+  .contact-link svg { width: 18px; height: 18px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; text-align: center; }
+    .hero-desc { max-width: 100%; }
+    .hero-stats { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GY<span style="color:var(--accent)">.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>Gauri<br><em>Yede</em></h1>
+    <p class="hero-role">Data Analyst · B2B Analytics</p>
+    <p class="hero-desc">Transforming raw data into clear, actionable stories. 2+ years turning complex datasets into dashboards and decisions that actually move the needle.</p>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">2.9</span>
+        <span class="stat-label">Years Exp.</span>
+      </div>
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Tools</span>
+      </div>
+      <div>
+        <span class="stat-num">2</span>
+        <span class="stat-label">Companies</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="mailto:yedegauri@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-img-wrap">GY</div>
+      <div class="card-name">Gauri Yede</div>
+      <div class="card-title">Data Analyst</div>
+      <div class="card-skills">
+        <span class="skill-pill hot">Power BI</span>
+        <span class="skill-pill hot">SQL</span>
+        <span class="skill-pill hot">Python</span>
+        <span class="skill-pill">Tableau</span>
+        <span class="skill-pill">Excel</span>
+        <span class="skill-pill">Pandas</span>
+        <span class="skill-pill">EDA</span>
+        <span class="skill-pill">DAX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + SKILLS -->
+<section id="about" style="background: var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <p class="section-label reveal">About me</p>
+  <h2 class="section-title reveal">Data that <span>drives decisions</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <span class="highlight">detail-oriented Data Analyst</span> based in Pune, India, with over 2 years 9 months of hands-on experience in B2B analytics across marketing and digital media domains.</p>
+      <p>At Distinct Digital Media and Manlitics B2B ITES, I built interactive Power BI dashboards, wrote complex SQL queries, and trained teams on data best practices — all to build a stronger data culture.</p>
+      <p>My approach: <span class="highlight">clean data first, clear story always</span>. I believe the best analysis is one the business can actually act on.</p>
+      <p style="margin-top:1.5rem;">
+        📍 Pune, India &nbsp;·&nbsp;
+        🎓 B.Tech, Sant Gadge Baba Amravati University &nbsp;·&nbsp;
+        🗣️ English · Hindi · Marathi
+      </p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-header"><span class="skill-name">Power BI</span><span class="skill-pct">92%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-header"><span class="skill-name">SQL</span><span class="skill-pct">88%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-header"><span class="skill-name">Python</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-header"><span class="skill-name">Excel</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-header"><span class="skill-name">Tableau</span><span class="skill-pct">78%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="78"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-header"><span class="skill-name">Pandas / NumPy</span><span class="skill-pct">82%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="82"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS MARQUEE -->
+<section class="tools-section" style="padding: 3rem 0;">
+  <div style="padding: 0 4rem; margin-bottom: 2rem;">
+    <p class="section-label">Tech Stack</p>
+  </div>
+  <div class="tools-marquee-wrap">
+    <div class="tools-row">
+      <span class="tool-chip"><span class="tool-dot"></span>Power BI</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>SQL</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>Python</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Tableau</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>Advanced Excel</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>Pandas</span>
+      <span class="tool-chip"><span class="tool-dot"></span>NumPy</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>DAX / DAE</span>
+      <!-- duplicate for seamless loop -->
+      <span class="tool-chip"><span class="tool-dot"></span>Power BI</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>SQL</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>Python</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Tableau</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>Advanced Excel</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>Pandas</span>
+      <span class="tool-chip"><span class="tool-dot"></span>NumPy</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>DAX / DAE</span>
+    </div>
+  </div>
+  <div class="tools-marquee-wrap">
+    <div class="tools-row tools-row2">
+      <span class="tool-chip"><span class="tool-dot amber"></span>EDA</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Trend Analysis</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>Sales Analysis</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>KPI Monitoring</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Data Visualization</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>Business Reporting</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>Data Validation</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Data Quality</span>
+      <!-- duplicate -->
+      <span class="tool-chip"><span class="tool-dot amber"></span>EDA</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Trend Analysis</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>Sales Analysis</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>KPI Monitoring</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Data Visualization</span>
+      <span class="tool-chip"><span class="tool-dot teal"></span>Business Reporting</span>
+      <span class="tool-chip"><span class="tool-dot amber"></span>Data Validation</span>
+      <span class="tool-chip"><span class="tool-dot"></span>Data Quality</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Work History</p>
+  <h2 class="section-title reveal">Where I've <span>made impact</span></h2>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div>
+        <div class="exp-company">Distinct Digital Media</div>
+        <div class="exp-role">Data Analyst</div>
+        <ul class="exp-points">
+          <li>Analyzed complex datasets to extract actionable insights driving marketing strategy decisions</li>
+          <li>Built interactive Power BI dashboards improving data accessibility for stakeholders</li>
+          <li>Collaborated cross-functionally to implement visualization reports aligned to business goals</li>
+          <li>Conducted team training sessions on Power BI best practices, fostering data-driven culture</li>
+        </ul>
+      </div>
+      <div class="exp-date">Oct 2024<br>– Jan 2026</div>
+    </div>
+    <div class="exp-card reveal">
+      <div>
+        <div class="exp-company">Manlitics B2B ITES</div>
+        <div class="exp-role">Jr. Data Analyst</div>
+        <ul class="exp-points">
+          <li>Drove data-informed decision-making for B2B marketing campaigns through dataset analysis</li>
+          <li>Developed and deployed Power BI dashboards for cross-functional stakeholder reporting</li>
+          <li>Designed interactive data visualizations enhancing usability for non-technical teams</li>
+          <li>Trained colleagues on Power BI and data analysis methodologies</li>
+        </ul>
+      </div>
+      <div class="exp-date">Apr 2023<br>– Sep 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <p class="section-label reveal">Portfolio</p>
+  <h2 class="section-title reveal">Work that <span>tells a story</span></h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <span class="project-icon">📊</span>
+      <div class="project-title">Sales Performance & Revenue Analytics</div>
+      <p class="project-desc">Analyzed sales data across regions and product categories. Built Power BI dashboards tracking KPIs like revenue growth and profit margins, with SQL-powered data extraction for deep-dive analysis.</p>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">SQL</span>
+        <span class="project-tag teal">KPI Tracking</span>
+        <span class="project-tag amber">Revenue Analysis</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-icon">👥</span>
+      <div class="project-title">Customer Behavior & Operational Analytics</div>
+      <p class="project-desc">Deep-dived into customer behavior using Python and Excel for data cleaning and transformation. Developed dashboards monitoring retention and churn rates with actionable business recommendations.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag teal">Pandas</span>
+        <span class="project-tag">Excel</span>
+        <span class="project-tag amber">Churn Analysis</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-icon">📈</span>
+      <div class="project-title">Marketing Campaign Performance Dashboard</div>
+      <p class="project-desc">Built end-to-end Power BI dashboards for B2B marketing analytics — tracking campaign ROI, lead conversion, and regional performance with drill-through capabilities for stakeholders.</p>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag teal">DAX</span>
+        <span class="project-tag amber">B2B Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-label">Let's connect</p>
+    <h2 class="section-title">Ready to turn your <span>data into decisions?</span></h2>
+    <p>I'm open to full-time Data Analyst roles. Let's talk about how I can help your team make smarter, data-driven decisions.</p>
+    <div class="contact-links">
+      <a href="mailto:yedegauri@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        yedegauri@gmail.com
+      </a>
+      <a href="tel:+918390725218" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91A16 16 0 0 0 15 16.09l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 83907 25218
+      </a>
+      <a href="https://www.linkedin.com/in/gauri-yede-aa9822263/" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Gauri Yede · Data Analyst</span>
+  <span style="font-family:var(--mono); font-size:0.75rem;">Pune, India 🇮🇳</span>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Skill bars animate when visible
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const skillIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+        skillIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  skillFills.forEach(el => skillIO.observe(el));
+
+  // Project card mouse glow
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+</script>
+</body>
+</html>
